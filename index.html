@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harput: Son Şafak</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-DCE5XLg7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BVLhsdAd.css">
+</head>
+<body>
+  <canvas id="sahne"></canvas>
+
+  <div id="perde"></div>
+  <div id="hud" class="gizli">
+    <div id="tehlike"></div>
+    <div id="solUst">
+      <div id="karakter"><i></i><span id="karakterAd"></span><small>Tab: değiştir</small></div>
+      <div id="gorev"></div>
+      <div id="ipucu" class="gizli"></div>
+    </div>
+    <div id="ustOrta"><div id="sure"></div><div id="farkUyari" class="gizli">Hükümdar fark ediliyor! (Tab)</div></div>
+    <div id="sagUst">
+      <div class="satir"><span id="kalpler"></span><span class="anahtarSayac"><span id="anahtarSimge"><i></i><i></i><i></i></span><span id="anahtarlar"></span></span></div>
+      <canvas id="minimap" class="gizli" width="200" height="150"></canvas>
+    </div>
+    <div id="nisan"></div>
+    <div id="isimHukumdar" class="isim">Hükümdar</div><div id="isimAjan" class="isim">Ajan</div>
+    <div id="hedefOk" class="gizli"><svg id="hedefSimge" viewBox="0 0 40 44"><path d="M20 42 4 20h10V2h12v18h10z"/></svg><span id="hedefAd"></span></div>
+    <div id="duyuru" class="gizli"><small>Yeni görev</small><span id="duyuruMetin"></span></div>
+    <div id="hareketKutu"><div id="hareket"></div><div id="dayanma"><i id="dayanmaDolu"></i></div></div>
+    <div id="altOrta">
+      <div id="bildirim" class="gizli"></div>
+      <div id="tabUyari" class="gizli"><b class="tus">TAB</b><span id="tabKime"></span></div>
+      <div id="etkilesim" class="gizli"><b class="tus" id="etkilesimTus">E</b><span id="etkilesimMetin"></span></div>
+      <div id="altyazi" class="gizli"></div>
+    </div>
+  </div>
+
+  <div id="sinematik" class="gizli">
+    <div id="sinematikGorsel"></div>
+    <h2 id="sinematikBaslik"></h2>
+    <p><b id="sinematikKim"></b><span id="sinematikMetin"></span></p>
+    <small>Boşluk / tık: atla</small>
+  </div>
+
+  <div id="film" class="gizli">
+    <div id="filmBaslik" class="gizli"><small id="filmUst"></small><b id="filmAd"></b><i id="filmAlt"></i></div>
+    <p id="filmSoz"></p>
+    <small id="filmAtla">Boşluk / tık: atla</small>
+  </div>
+
+  <div id="secim" class="gizli">
+    <h2>Kararını ver, hükümdarım</h2>
+    <button id="secim1"><b class="tus">1</b><strong>Kapıdan kaç</strong><span>Kapı açıkken çık. Ajan geride kalır.</span></button>
+    <button id="secim2"><b class="tus">2</b><strong>Geri dön, ajanı kurtar</strong><span>Kapıyı sabitle. Nöbetçiler çok yakın.</span></button>
+  </div>
+
+  <div id="belge" class="gizli">
+    <div id="belgeYer"><article id="belgeKagit" class="belgeKagit"></article><article id="belgeDiger" class="belgeKagit gizli"></article><p id="belgeEksik" class="gizli"></p></div>
+    <p><b class="tus">E</b> Kapat</p>
+  </div>
+
+  <div id="yakalandi" class="ekran gizli"><h2 id="yakalandiMetin"></h2></div>
+
+  <main id="menu" class="ekran">
+    <h1>HARPUT<span>Son Şafak</span></h1>
+    <p class="soz">Üç anahtar, iki kader, tek kaçış.</p>
+    <button id="basla">Başla</button>
+    <p class="kontrol"><kbd>W A S D</kbd> yürü <kbd>Fare</kbd> bak <kbd>E</kbd> etkileşim <kbd>Tab</kbd> karakter değiştir <br><kbd>Shift</kbd> koş (gürültülü) <kbd>Ctrl</kbd> veya <kbd class="bitisik">C</kbd> sessiz yürü <kbd>F</kbd> parşömeni aç <kbd>Esc</kbd> duraklat</p>
+    <p class="not">Yıl 1122. Tarihsel dönemden esinlenen kurgusal bir hikâyedir.</p>
+  </main>
+
+  <div id="duraklat" class="ekran gizli">
+    <h2>Duraklatıldı</h2>
+    <p id="duraklatNot"></p>
+    <button id="devam">Devam et</button>
+    <button id="yeniden2" class="ikincil">Yeniden başla</button>
+    <button id="anaMenu2" class="ikincil">Ana menü</button>
+  </div>
+
+  <div id="bitis" class="ekran gizli">
+    <h2 id="bitisBaslik"></h2>
+    <p class="soz" id="bitisSoz"></p>
+    <p id="bitisAlt"></p>
+    <button id="yeniden">Yeniden Başla</button>
+    <button id="anaMenu" class="ikincil">Ana menü</button>
+  </div>
+
+  <div id="fps" class="gizli"></div>
+  <div id="kartHata" class="ekran gizli"><h2>Ekran kartı durdu</h2><p>Oyunu düşük grafikle yeniden açalım.</p><button id="kartYenile">Yeniden aç</button></div>
+
+  <div id="ayarlar">
+    <label>Müzik <input id="ses-muzik" type="range" min="0" max="1" step="0.05"></label>
+    <label>Efekt <input id="ses-efekt" type="range" min="0" max="1" step="0.05"></label>
+    <label>Konuşma <input id="ses-konusma" type="range" min="0" max="1" step="0.05"></label>
+    <label>Grafik <select id="grafik"><option value="oto">Otomatik</option><option value="dusuk">Düşük</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option></select></label>
+    <label>Fare hızı <input id="hassasiyet" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
+  </div>
+
+</body>
+</html>

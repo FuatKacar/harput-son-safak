@@ -1,0 +1,8 @@
+Dokular ve model/ klasöründeki eşyalar: Poly Haven (https://polyhaven.com), lisans CC0
+  Dokular: medieval_blocks_03, medieval_blocks_05, pavement_02, marble_cliff_05, dry_ground_rocks, medieval_red_brick, weathered_brown_planks, reed_roof_04
+  Eşyalar: wine_barrel_01, wooden_crate_01, treasure_chest, wooden_stool_02, wicker_basket_01, wooden_bucket_01, large_castle_door, namaqualand_boulder_05, namaqualand_cliff_02
+nobetci.glb, hukumdar.glb, ajan.glb: Adobe Mixamo (Castle Guard 01) gövdesi ve animasyonu; kıyafet, saç ve başlıklar bu oyun için yapıldı
+Yazı tipleri: Cinzel, Almendra (SIL Open Font License 1.1)
+parsomen.webp: ekibin referans görseli
+harput-final/, portre_*.webp: ekibin ürettiği sinematik görseller ve sesler
+harput-intro/: ekibin ürettiği sinematik görseller ve sesler
