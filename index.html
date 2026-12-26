@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Harput: Son Şafak</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DCE5XLg7.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BVLhsdAd.css">
+  <script type="module" crossorigin src="./assets/index-Do2KQYnw.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CkAoNiF5.css">
 </head>
 <body>
   <canvas id="sahne"></canvas>
@@ -56,6 +56,19 @@
     <button id="secim2"><b class="tus">2</b><strong>Geri dön, ajanı kurtar</strong><span>Kapıyı sabitle. Nöbetçiler çok yakın.</span></button>
   </div>
 
+  <!-- Mürekkep: pürüzlü kenar, yer yer açılan ton, kâğıda yayılan hale -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="murekkep" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".006 .011" numOctaves="2" seed="4" result="dalga"/>
+    <feDisplacementMap in="SourceGraphic" in2="dalga" scale="13" xChannelSelector="R" yChannelSelector="G" result="egri"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".16" numOctaves="3" seed="9" result="lif"/>
+    <feDisplacementMap in="egri" in2="lif" scale="2.3" xChannelSelector="G" yChannelSelector="R" result="yazi"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="21"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -.95" result="ton"/>
+    <feComposite in="yazi" in2="ton" operator="in" result="koyu"/>
+    <feGaussianBlur in="yazi" stdDeviation="1.8"/><feColorMatrix values="1 0 0 0 .08  0 1 0 0 .04  0 0 1 0 0  0 0 0 .5 0" result="hale"/>
+    <feColorMatrix in="yazi" values="1 0 0 0 .1  0 1 0 0 .05  0 0 1 0 .02  0 0 0 .74 0" result="acik"/>
+    <feMerge><feMergeNode in="hale"/><feMergeNode in="acik"/><feMergeNode in="koyu"/></feMerge>
+  </filter></svg>
   <div id="belge" class="gizli">
     <div id="belgeYer"><article id="belgeKagit" class="belgeKagit"></article><article id="belgeDiger" class="belgeKagit gizli"></article><p id="belgeEksik" class="gizli"></p></div>
     <p><b class="tus">E</b> Kapat</p>
@@ -97,6 +110,6 @@
     <label>Grafik <select id="grafik"><option value="oto">Otomatik</option><option value="dusuk">Düşük</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option></select></label>
     <label>Fare hızı <input id="hassasiyet" type="range" min="0.3" max="2.5" step="0.1" value="1"></label>
   </div>
-
+
 </body>
 </html>
