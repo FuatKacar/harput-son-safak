@@ -97,3 +97,4 @@ Sonra Chrome'da `http://localhost:8000` adresini açın. Oyun internet bağlant�
 - **Sinematik görseller ve sesler:** Bu oyun için hazırlandı.
 
 Bu depoda oyunun yayına hazır, derlenmiş hali bulunur.
+
